@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GovControl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== TELA 1 — LOGIN ===================== -->
+  <div id="tela-login" class="tela active">
+    <div class="login-wrapper">
+      <div class="login-card">
+        <div class="logo-block">
+          <div class="logo-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect width="36" height="36" rx="8" fill="#00C896"/>
+              <path d="M9 18C9 13.03 13.03 9 18 9C20.6 9 22.97 10.06 24.67 11.8L27 9.47C24.68 7.26 21.5 6 18 6C11.37 6 6 11.37 6 18C6 24.63 11.37 30 18 30C21.5 30 24.68 28.74 27 26.53L24.67 24.2C22.97 25.94 20.6 27 18 27C13.03 27 9 22.97 9 18Z" fill="white"/>
+              <path d="M30 18H20L24 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-name">GovControl</span>
+            <span class="logo-tagline">Sistema de Conformidade Pública</span>
+          </div>
+        </div>
+
+        <h1 class="login-title">Identificação do Servidor</h1>
+        <p class="login-sub">Informe seus dados para registrar a trilha de auditoria.</p>
+
+        <div class="form-group">
+          <label for="inp-nome">Nome completo <span class="obrigatorio">*</span></label>
+          <input type="text" id="inp-nome" placeholder="Ex.: João da Silva" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="inp-cargo">Cargo / Função <span class="obrigatorio">*</span></label>
+          <select id="inp-cargo">
+            <option value="">Selecione...</option>
+            <option value="agente_contratacao">Agente de Contratação</option>
+            <option value="pregoeiro">Pregoeiro</option>
+            <option value="fiscal">Fiscal de Contrato</option>
+            <option value="gestor">Gestor de Contrato</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inp-municipio">Município <span class="obrigatorio">*</span></label>
+          <select id="inp-municipio">
+            <option value="">Selecione o município...</option>
+            <option>Maceió</option><option>Arapiraca</option><option>Palmeira dos Índios</option>
+            <option>Rio Largo</option><option>Penedo</option><option>União dos Palmares</option>
+            <option>São Miguel dos Campos</option><option>Delmiro Gouveia</option>
+            <option>Marechal Deodoro</option><option>Coruripe</option><option>Santana do Ipanema</option>
+            <option>Murici</option><option>Porto Calvo</option><option>Piranhas</option>
+            <option>Maragogi</option><option>Batalha</option><option>Pão de Açúcar</option>
+            <option>Girau do Ponciano</option><option>Igaci</option><option>Viçosa</option>
+            <option>Limoeiro de Anadia</option><option>Matriz de Camaragibe</option>
+            <option>São Luís do Quitunde</option><option>Japaratinga</option><option>Outro</option>
+          </select>
+        </div>
+
+        <div id="login-erro" class="erro-msg hidden">Preencha todos os campos obrigatórios.</div>
+
+        <button class="btn-primary btn-full" id="btn-entrar">Entrar no sistema</button>
+
+        <p class="login-nota">Acesso registrado automaticamente na trilha de auditoria.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TELA 2 — PAINEL ===================== -->
+  <div id="tela-painel" class="tela">
+
+    <header class="cabecalho">
+      <div class="logo-block logo-small">
+        <div class="logo-icon sm">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="8" fill="#00C896"/>
+            <path d="M9 18C9 13.03 13.03 9 18 9C20.6 9 22.97 10.06 24.67 11.8L27 9.47C24.68 7.26 21.5 6 18 6C11.37 6 6 11.37 6 18C6 24.63 11.37 30 18 30C21.5 30 24.68 28.74 27 26.53L24.67 24.2C22.97 25.94 20.6 27 18 27C13.03 27 9 22.97 9 18Z" fill="white"/>
+            <path d="M30 18H20L24 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-name sm">GovControl</span>
+      </div>
+      <div class="cabecalho-info">
+        <span id="cab-nome" class="cab-nome"></span>
+        <span id="cab-municipio" class="cab-muni"></span>
+      </div>
+      <button class="btn-sair" id="btn-sair">Sair</button>
+    </header>
+
+    <main class="painel-main">
+      <div class="painel-boas-vindas">
+        <h2>Bem-vindo, <span id="painel-nome-destaque"></span></h2>
+        <p>Painel de controle · <span id="painel-data"></span></p>
+      </div>
+
+      <div class="cards-grid">
+
+        <div class="card card-acao" id="card-nova-verificacao">
+          <div class="card-icon verde">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#00C896" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h3>Nova Verificação</h3>
+            <p>Iniciar formulário do Bloco A — Dispensa ou Inexigibilidade</p>
+          </div>
+          <button class="btn-primary" id="btn-nova-verificacao">Iniciar →</button>
+        </div>
+
+        <div class="card card-acao" id="card-alertas">
+          <div class="card-icon amarelo">
+            <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#D4A017" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Alertas Ativos</h3>
+            <p>Instrumentos com vencimento próximo</p>
+          </div>
+          <div class="badge-alerta" id="badge-alertas">0 alertas</div>
+          <button class="btn-secondary" id="btn-alertas">Ver alertas →</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-titulo-sec">Últimos processos verificados</h3>
+          <div id="historico-lista" class="historico-lista">
+            <p class="vazio">Nenhum processo verificado ainda.</p>
+          </div>
+          <button class="btn-ghost" id="btn-ver-historico">Ver tudo →</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-titulo-sec">Trilha de Auditoria</h3>
+          <p class="card-desc">Log completo de todas as verificações com timestamp e identificação do servidor.</p>
+          <div id="badge-integridade" class="badge-integridade">✔ Trilha íntegra</div>
+          <button class="btn-ghost" id="btn-trilha">Acessar trilha →</button>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="rodape">govcontrol.com.br · v1.0.0</footer>
+  </div>
+
+  <!-- ===================== TELA 3 — FORMULÁRIO BLOCO A ===================== -->
+  <div id="tela-formulario" class="tela">
+
+    <header class="cabecalho">
+      <div class="logo-block logo-small">
+        <div class="logo-icon sm"><svg width="24" height="24" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#00C896"/><path d="M9 18C9 13.03 13.03 9 18 9C20.6 9 22.97 10.06 24.67 11.8L27 9.47C24.68 7.26 21.5 6 18 6C11.37 6 6 11.37 6 18C6 24.63 11.37 30 18 30C21.5 30 24.68 28.74 27 26.53L24.67 24.2C22.97 25.94 20.6 27 18 27C13.03 27 9 22.97 9 18Z" fill="white"/><path d="M30 18H20L24 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="logo-name sm">GovControl</span>
+      </div>
+      <span class="cab-titulo">Formulário Bloco A</span>
+      <button class="btn-ghost-sm" id="btn-cancelar-form">← Voltar</button>
+    </header>
+
+    <main class="form-main">
+
+      <!-- Progress bar -->
+      <div class="stepper">
+        <div class="step active" data-step="1"><span class="step-num">1</span><span class="step-label">Abertura</span></div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2"><span class="step-num">2</span><span class="step-label">Valores</span></div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3"><span class="step-num">3</span><span class="step-label">Documentos</span></div>
+        <div class="step-line"></div>
+        <div class="step" data-step="4"><span class="step-num">4</span><span class="step-label">Resultado</span></div>
+      </div>
+
+      <div class="form-card">
+
+        <!-- ETAPA 1 -->
+        <div id="etapa-1" class="etapa active">
+          <h2 class="etapa-titulo">Etapa 1 — Abertura do Processo</h2>
+          <div class="form-group">
+            <label for="f-processo">Nº do Processo Administrativo <span class="obrigatorio">*</span></label>
+            <input type="text" id="f-processo" placeholder="Ex.: 001/2025" />
+          </div>
+          <div class="form-group">
+            <label>Tipo de Contratação <span class="obrigatorio">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="tipo-contratacao" value="dispensa" /> Dispensa de Licitação</label>
+              <label class="radio-label"><input type="radio" name="tipo-contratacao" value="inexigibilidade" /> Inexigibilidade de Licitação</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-natureza">Natureza do Objeto <span class="obrigatorio">*</span></label>
+            <select id="f-natureza">
+              <option value="">Selecione...</option>
+              <option value="obras">Obras e Serviços de Engenharia</option>
+              <option value="servicos">Serviços em Geral</option>
+              <option value="compras">Compras / Bens</option>
+              <option value="ti">Tecnologia da Informação</option>
+              <option value="outros">Outros</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-descricao">Descrição Resumida do Objeto <span class="obrigatorio">*</span></label>
+            <textarea id="f-descricao" rows="3" placeholder="Descreva o objeto da contratação..."></textarea>
+          </div>
+          <div id="erro-etapa-1" class="erro-msg hidden"></div>
+          <div class="form-actions">
+            <button class="btn-primary" id="btn-etapa1-proximo">Próximo →</button>
+          </div>
+        </div>
+
+        <!-- ETAPA 2 -->
+        <div id="etapa-2" class="etapa">
+          <h2 class="etapa-titulo">Etapa 2 — Valores e Fornecedor</h2>
+          <div class="form-group">
+            <label for="f-valor">Valor Estimado (R$) <span class="obrigatorio">*</span></label>
+            <input type="text" id="f-valor" placeholder="0,00" />
+            <div id="aviso-limite" class="aviso-msg hidden"></div>
+          </div>
+          <div class="form-group">
+            <label for="f-data-pesquisa">Data da Pesquisa de Preços <span class="obrigatorio">*</span></label>
+            <input type="date" id="f-data-pesquisa" />
+            <div id="aviso-validade" class="aviso-msg hidden"></div>
+          </div>
+          <div class="form-group">
+            <label for="f-cnpj">CNPJ do Fornecedor <span class="obrigatorio">*</span></label>
+            <input type="text" id="f-cnpj" placeholder="00.000.000/0000-00" maxlength="18" />
+            <div class="link-externo-group">
+              <a id="link-ceis" href="#" target="_blank" class="link-externo hidden">🔗 Verificar no CEIS/CNEP</a>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-fracionamento">Histórico de Fracionamento</label>
+            <select id="f-fracionamento">
+              <option value="nao">Não há indício de fracionamento</option>
+              <option value="sim">Há indício de fracionamento</option>
+              <option value="verificar">A verificar</option>
+            </select>
+          </div>
+          <div id="erro-etapa-2" class="erro-msg hidden"></div>
+          <div class="form-actions">
+            <button class="btn-ghost" id="btn-etapa2-anterior">← Anterior</button>
+            <button class="btn-primary" id="btn-etapa2-proximo">Próximo →</button>
+          </div>
+        </div>
+
+        <!-- ETAPA 3 -->
+        <div id="etapa-3" class="etapa">
+          <h2 class="etapa-titulo">Etapa 3 — Documentação</h2>
+          <div class="form-group">
+            <label>DFD (Documento de Formalização de Demanda) juntado? <span class="obrigatorio">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="dfd" value="sim" /> Sim, está juntado</label>
+              <label class="radio-label"><input type="radio" name="dfd" value="nao" /> Não foi juntado</label>
+            </div>
+          </div>
+          <!-- Campo exibido apenas se tipo = inexigibilidade -->
+          <div id="bloco-inexigibilidade" class="form-group hidden">
+            <label for="f-art74">Enquadramento no Art. 74 da Lei 14.133/2021 <span class="obrigatorio">*</span></label>
+            <select id="f-art74">
+              <option value="">Selecione o inciso...</option>
+              <option value="I">I — Fornecedor ou prestador exclusivo</option>
+              <option value="II">II — Profissional do setor artístico</option>
+              <option value="III">III — Serviços técnicos especializados</option>
+              <option value="IV">IV — Objetos que devem ser adquiridos de empresa específica</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Empenho emitido?</label>
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="empenho" value="sim" /> Sim</label>
+              <label class="radio-label"><input type="radio" name="empenho" value="nao" /> Não</label>
+              <label class="radio-label"><input type="radio" name="empenho" value="na" /> Não se aplica</label>
+            </div>
+          </div>
+          <div id="erro-etapa-3" class="erro-msg hidden"></div>
+          <div class="form-actions">
+            <button class="btn-ghost" id="btn-etapa3-anterior">← Anterior</button>
+            <button class="btn-primary" id="btn-etapa3-verificar">Verificar conformidade →</button>
+          </div>
+        </div>
+
+        <!-- ETAPA 4 — Resultado inline -->
+        <div id="etapa-4" class="etapa">
+          <h2 class="etapa-titulo">Etapa 4 — Resultado da Verificação</h2>
+          <div id="resultado-veredito" class="veredito-card"></div>
+          <div id="resultado-regras" class="regras-lista"></div>
+          <div id="resultado-acoes-bloqueio" class="acoes-bloqueio"></div>
+          <div class="resultado-timestamp">
+            <span id="resultado-ts"></span>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" id="btn-nova-analise">+ Nova análise</button>
+            <button class="btn-ghost" id="btn-ver-trilha-resultado">Ver trilha de auditoria</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== TELA 4 — RESULTADO DETALHADO ===================== -->
+  <!-- (reutilizado pela etapa 4 do formulário — sem tela separada) -->
+
+  <!-- ===================== TELA 5 — TRILHA DE AUDITORIA ===================== -->
+  <div id="tela-trilha" class="tela">
+
+    <header class="cabecalho">
+      <div class="logo-block logo-small">
+        <div class="logo-icon sm"><svg width="24" height="24" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#00C896"/><path d="M9 18C9 13.03 13.03 9 18 9C20.6 9 22.97 10.06 24.67 11.8L27 9.47C24.68 7.26 21.5 6 18 6C11.37 6 6 11.37 6 18C6 24.63 11.37 30 18 30C21.5 30 24.68 28.74 27 26.53L24.67 24.2C22.97 25.94 20.6 27 18 27C13.03 27 9 22.97 9 18Z" fill="white"/><path d="M30 18H20L24 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="logo-name sm">GovControl</span>
+      </div>
+      <span class="cab-titulo">Trilha de Auditoria</span>
+      <button class="btn-ghost-sm" id="btn-voltar-trilha">← Voltar</button>
+    </header>
+
+    <main class="form-main">
+      <div class="trilha-controles">
+        <input type="text" id="filtro-processo" placeholder="Buscar por nº do processo..." class="filtro-input" />
+        <div class="filtro-btns">
+          <button class="btn-filtro active" data-filtro="todos">Todos</button>
+          <button class="btn-filtro verde" data-filtro="verde">Verde</button>
+          <button class="btn-filtro amarelo" data-filtro="amarelo">Amarelo</button>
+          <button class="btn-filtro vermelho" data-filtro="vermelho">Vermelho</button>
+        </div>
+        <button class="btn-secondary" id="btn-exportar-csv">⬇ Exportar CSV</button>
+      </div>
+
+      <div class="badge-integridade-bar">
+        <span id="badge-integridade-trilha" class="badge-integridade">✔ Trilha íntegra — hash verificado</span>
+      </div>
+
+      <div class="tabela-wrapper">
+        <table class="tabela-trilha" id="tabela-trilha">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Processo</th>
+              <th>Regra</th>
+              <th>Resultado</th>
+              <th>Mensagem</th>
+              <th>Usuário</th>
+            </tr>
+          </thead>
+          <tbody id="trilha-tbody">
+            <tr><td colspan="6" class="tabela-vazia">Nenhum registro na trilha.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== TELA 6 — ALERTAS DE PRAZO ===================== -->
+  <div id="tela-alertas" class="tela">
+
+    <header class="cabecalho">
+      <div class="logo-block logo-small">
+        <div class="logo-icon sm"><svg width="24" height="24" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#00C896"/><path d="M9 18C9 13.03 13.03 9 18 9C20.6 9 22.97 10.06 24.67 11.8L27 9.47C24.68 7.26 21.5 6 18 6C11.37 6 6 11.37 6 18C6 24.63 11.37 30 18 30C21.5 30 24.68 28.74 27 26.53L24.67 24.2C22.97 25.94 20.6 27 18 27C13.03 27 9 22.97 9 18Z" fill="white"/><path d="M30 18H20L24 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="logo-name sm">GovControl</span>
+      </div>
+      <span class="cab-titulo">Alertas de Prazo</span>
+      <button class="btn-ghost-sm" id="btn-voltar-alertas">← Voltar</button>
+    </header>
+
+    <main class="form-main">
+      <div class="abas">
+        <button class="aba active" data-aba="contratos">Contratos</button>
+        <button class="aba" data-aba="convenios">Convênios</button>
+        <button class="aba" data-aba="arps">ARPs</button>
+      </div>
+
+      <div id="painel-contratos" class="painel-aba active">
+        <div class="alertas-lista" id="lista-contratos"></div>
+      </div>
+      <div id="painel-convenios" class="painel-aba">
+        <div class="alertas-lista" id="lista-convenios"></div>
+      </div>
+      <div id="painel-arps" class="painel-aba">
+        <div class="alertas-lista" id="lista-arps"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
